@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>תיאוריה בקליק – המבחן שלך, הקליק שלך</title>
+  <meta name="description" content="תיאוריה בקליק: תרגול חכם למבחן התאוריה – סימולציות מלאות, בנק שאלות רשמי, טיימר כמו במבחן, סטטיסטיקות והסברים. מושלם לנוער בדרך לרישיון!" />
+  <meta name="theme-color" content="#5A7BFF" />
+  <meta property="og:title" content="תיאוריה בקליק – המבחן שלך, הקליק שלך" />
+  <meta property="og:description" content="אפליקציה בעברית לתרגול התאוריה: 30 שאלות, 40 ד׳, עובר/נכשל, עם כל מה שצריך כדי להצליח בפעם הראשונה." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="he_IL" />
+  <style>
+    :root {
+      --bg: #0d0f14;
+      --card: #131826;
+      --muted: #96a0c2;
+      --text: #f6f8ff;
+      --brand: #5a7bff;
+      --brand-2: #7ef1d7;
+      --accent: #ffd166;
+      --danger: #ff5a66;
+      --success: #56e39f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Heebo, Arial, Noto Sans Hebrew, sans-serif;
+      background: radial-gradient(1200px 700px at 80% -10%, #21306b40, transparent), var(--bg);
+      color: var(--text);
+    }
+    a { color: var(--brand-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+    .btn { display:inline-flex; align-items:center; gap:.5rem; background:var(--brand); color:#fff; border:0; padding:.9rem 1.2rem; border-radius:14px; font-weight:700; cursor:pointer; box-shadow: 0 8px 24px #5a7bff44; transition:.2s; }
+    .btn:hover { transform: translateY(-2px); box-shadow:0 12px 28px #5a7bff5c; }
+    .btn.secondary { background:#223062; color:#fff; box-shadow:none; }
+    header.nav { position:sticky; top:0; z-index:50; backdrop-filter:saturate(180%) blur(8px); background: #0d0f14d9; border-bottom:1px solid #ffffff12; }
+    header .row { display:flex; align-items:center; justify-content:space-between; padding: .9rem 0; }
+    .logo { display:flex; align-items:center; gap:.6rem; font-weight:900; letter-spacing:.3px; }
+    .logo b { color: var(--brand-2); }
+    .nav-links { display:flex; gap:1rem; align-items:center; }
+    .nav-links a { color:#dfe6ff; opacity:.9; font-weight:600; }
+    .hero { padding: 4rem 0 3rem; position:relative; overflow:hidden; }
+    .hero .title { font-size: clamp(2rem, 4vw, 3rem); line-height:1.2; margin:0 0 .6rem; }
+    .hero .subtitle { color: var(--muted); font-size: clamp(1rem, 2.6vw, 1.15rem); margin:0 0 1.2rem; }
+    .hero .cta { display:flex; gap:.8rem; flex-wrap:wrap; }
+    .grid { display:grid; gap:1rem; }
+    .features { padding: 2.5rem 0; }
+    .cards { grid-template-columns: repeat( auto-fit, minmax(240px, 1fr) ); }
+    .card { background: linear-gradient(180deg, #182038, #12172a); border:1px solid #ffffff10; border-radius:16px; padding:1.1rem; min-height: 160px; }
+    .card h3 { margin:.2rem 0 .3rem; font-size:1.15rem; }
+    .chip { display:inline-block; background:#ffffff12; border:1px solid #ffffff1e; color:#e9edff; font-size:.85rem; padding:.2rem .6rem; border-radius:999px; }
+    .section { padding: 2.8rem 0; }
+    .two-col { grid-template-columns: 1.1fr .9fr; align-items:center; }
+    .pill { display:inline-flex; gap:.5rem; align-items:center; background:#ffffff10; padding:.35rem .7rem; border-radius:999px; border:1px solid #ffffff22; color:#e7ecff; font-weight:700; font-size:.88rem; }
+    .kpis { display:grid; grid-template-columns: repeat( auto-fit, minmax(160px, 1fr) ); gap:1rem; margin-top:1rem; }
+    .kpi { background:#0f1424; border:1px dashed #ffffff26; border-radius:14px; padding: .8rem; text-align:center; }
+    .kpi b { font-size:1.6rem; color:var(--accent); }
+    .faq { max-width:860px; margin: 0 auto; }
+    details { background:#0f1424; border:1px solid #ffffff1a; border-radius:14px; padding: .9rem 1rem; margin:.6rem 0; }
+    details summary { cursor:pointer; font-weight:700; }
+    footer { padding: 2.5rem 0; color:#cfd6ff; border-top:1px solid #ffffff12; }
+    .disclaimer { font-size:.9rem; color:#aab3d6; }
+    .badge { font-size:.75rem; background: #182038; color:#cde7ff; padding:.2rem .5rem; border-radius:7px; border:1px solid #2a3558; }
+    .tag { background:#ffffff10; border:1px solid #ffffff1f; padding:.25rem .55rem; border-radius:999px; font-size:.8rem; margin-left:.3rem; }
+    .list { list-style:none; padding:0; margin:0; }
+    .list li { display:flex; align-items:flex-start; gap:.6rem; margin:.4rem 0; }
+    .ok { color: var(--success); }
+    .danger { color: var(--danger); }
+    .muted { color: var(--muted); }
+    .demo-timer { background:#0f1424; border:1px solid #ffffff1a; border-radius:14px; padding:1rem; display:inline-flex; align-items:center; gap:.6rem; }
+    .demo-timer b { font-size:1.2rem; color:#fff; }
+    /* Fix weird wrapping in the info cards (exam-info) */
+    #exam-info .card ul.list li { display:block; white-space:normal; word-break:normal; line-height:1.6; }
+    #exam-info .card ul.list { margin:0; padding:0; }
+    @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container row">
+      <div class="logo" aria-label="תיאוריה בקליק">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0A9 9 0 0 0 3 12Zm3.2.5 3.3 3.3 8-8" stroke="#7EF1D7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>תיאוריה<b>בקליק</b></span>
+      </div>
+      <nav class="nav-links" aria-label="ניווט עליון">
+        <a href="#features">יתרונות</a>
+        <a href="#how">איך זה עובד</a>
+        <a href="#exam-info">על המבחן</a>
+        <a href="#faq">שאלות נפוצות</a>
+        <button class="btn" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">התחילו עכשיו</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <p class="pill">🚗 בדרך לרישיון? אנחנו אתכם</p>
+      <h1 class="title">תיאוריה בקליק – הדרך הכי מהירה ובטוחה לעבור את המבחן</h1>
+      <p class="subtitle">סימולציות מלאות כמו במבחן האמיתי, מאגר השאלות הרשמי, טיימר, הסברים, סטטיסטיקות – וכל זה בעברית, מותאם לנוער.</p>
+      <div class="cta">
+        <button class="btn" id="cta" aria-label="פתחו סימולציה">פתחו סימולציה 👈</button>
+        <button class="btn secondary" onclick="document.getElementById('exam-info').scrollIntoView({behavior:'smooth'})">למדו על המבחן</button>
+        <span class="demo-timer" title="דוגמת טיימר"><b id="timer">40:00</b><span class="muted">טיימר כמו במבחן</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="features">
+    <div class="container grid cards">
+      <article class="card">
+        <span class="chip">מאגר רשמי</span>
+        <h3>שאלות אמיתיות</h3>
+        <p class="muted">תרגול מתוך מאגר משרד התחבורה (~1,800 שאלות) כדי שתראו בדיוק את מה שמצפה לכם.</p>
+      </article>
+      <article class="card">
+        <span class="chip">סימולציה מלאה</span>
+        <h3>30 שאלות · 40 דקות</h3>
+        <p class="muted">טיימר, ספירת טעויות, ונעילה בסיום – כמו בבחינה במרכזים הרשמיים.</p>
+      </article>
+      <article class="card">
+        <span class="chip">חכם ומהיר</span>
+        <h3>סטטיסטיקות מותאמות</h3>
+        <p class="muted">מעקב אחרי נושאים חלשים, חזרה ממוקדת, ושיפור ציון בכל ניסיון.</p>
+      </article>
+      <article class="card">
+        <span class="chip">עיצוב לנוער</span>
+        <h3>פשוט, יפה, וזורם</h3>
+        <p class="muted">ממשק ידידותי בנייד ובמחשב, עם גופן גדול, ניגודיות טובה ו־RTL מלא.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="section">
+    <div class="container grid two-col">
+      <div>
+        <p class="pill">איך זה עובד</p>
+        <h2>3 צעדים ואתם בעניינים</h2>
+        <ol class="list">
+          <li>✅ <b>בחרו מצב:</b> תרגול חופשי או סימולציית מבחן מלאה.</li>
+          <li>✅ <b>תתרגלו חכם:</b> קבלו הסברים, שמרו שאלות למעקב, ותראו איפה אתם חזקים/חלשים.</li>
+          <li>✅ <b>תעברו בגדול:</b> עשו 30 שאלות על זמן, שפרו תוצאה, וחזרו על נושאים בעייתיים.</li>
+        </ol>
+        <div class="kpis">
+          <div class="kpi"><b>30</b><div class="muted">שאלות בכל סימולציה</div></div>
+          <div class="kpi"><b>40 ד׳</b><div class="muted">טיימר כמו במבחן</div></div>
+          <div class="kpi"><b>26+</b><div class="muted">נדרש כדי לעבור</div></div>
+        </div>
+      </div>
+      <aside>
+        <div class="card" style="min-height:240px;">
+          <span class="badge">תצוגה לדוגמה</span>
+          <h3>מסך שאלה (דוגמה)</h3>
+          <ul class="list">
+            <li>🚦 שאלה על תמרורים עם 4 תשובות אפשריות</li>
+            <li>🧠 לחצו לראות הסבר אחרי סימון תשובה</li>
+            <li>⏱ טיימר בראש המסך + מונה שאלות</li>
+          </ul>
+          <p class="muted">*צילום מסך אמיתי יוחלף כאן בהמשך.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- OFFICIAL EXAM INFO -->
+  <section id="exam-info" class="section">
+    <div class="container">
+      <p class="pill">על המבחן הרשמי</p>
+      <h2>מה צריך לדעת על מבחן התאוריה בישראל</h2>
+      <div class="grid cards">
+        <div class="card">
+          <h3>מבנה המבחן</h3>
+          <ul class="list">
+            <li>📝 <b>30 שאלות רב־ברירה</b> בכל מבחן.</li>
+            <li>🎯 <b>תשובה אחת נכונה</b> בכל שאלה.</li>
+            <li>🔄 השאלות נבחרות <b>באופן אקראי</b> מתוך מאגר רשמי (~1,800).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>זמן וציון</h3>
+          <ul class="list">
+            <li>⏱ זמן הבחינה: <b>40 דקות</b>.</li>
+            <li>✅ מעבר: <b>לפחות 26 נכונות</b> (מותר עד 4 טעויות).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>קטגוריות עיקריות</h3>
+          <ul class="list">
+            <li>🛑 חוקי תנועה</li>
+            <li>🚦 תמרורים</li>
+            <li>🦺 בטיחות בדרכים</li>
+            <li>🔧 הכרת הרכב</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>מבחן בשמע (אופציונלי)</h3>
+          <ul class="list">
+            <li>🎧 גרסה מוקראת לזכאים.</li>
+            <li>⏱ <b>50 דקות</b> זמן בחינה.</li>
+            <li>📜 אותו קריטריון מעבר.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="disclaimer">המידע בעמוד זה נועד לעזור להתכונן. במקרה של שינוי נהלים – הנהלים באתרי משרד התחבורה והתשתיות הלאומיות/הגופים המפעילים הם הקובעים.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section">
+    <div class="container faq">
+      <h2>שאלות נפוצות</h2>
+      <details>
+        <summary>כמה זמן נמשך המבחן?</summary>
+        <div>המבחן נמשך <b>40 דקות</b>. במבחן בשמע – <b>50 דקות</b>.</div>
+      </details>
+      <details>
+        <summary>כמה שאלות יש במבחן?</summary>
+        <div>יש <b>30 שאלות</b>, לכל שאלה 4 תשובות ורק אחת נכונה.</div>
+      </details>
+      <details>
+        <summary>איך נבחרות השאלות?</summary>
+        <div>באופן אקראי מתוך <b>מאגר רשמי</b> של כ־1,800 שאלות.</div>
+      </details>
+      <details>
+        <summary>כמה טעויות מותר?</summary>
+        <div>מותר עד <b>4 טעויות</b> (צריך לפחות <b>26 נכונות</b>).</div>
+      </details>
+      <details>
+        <summary>האם כדאי לתרגל עם טיימר?</summary>
+        <div>כן! סימולציות עם טיימר עוזרות לנהל זמן ולבנות ביטחון.</div>
+      </details>
+      <details>
+        <summary>באילו שפות אפשר להיבחן?</summary>
+        <div>בין השאר: עברית, ערבית, אנגלית, רוסית, אמהרית.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- CTA / PRICING (placeholder) -->
+  <section class="section">
+    <div class="container grid two-col">
+      <div class="card">
+        <h3>התחילו לתרגל בחינם</h3>
+        <p class="muted">כנסו, פתחו סימולציה על זמן, ותראו איפה אתם עומדים. תמיד תוכלו לשדרג לגרסת פרו עם אנליטיקות מתקדמות ושמירת היסטוריה.</p>
+        <ul class="list">
+          <li class="ok">✔ תרגול חופשי + סימולציות מלאות</li>
+          <li class="ok">✔ סטטיסטיקות בסיסיות</li>
+          <li class="ok">✔ תמיכה מלאה בנייד</li>
+        </ul>
+        <div style="margin-top:.8rem;"><button class="btn">התחילו עכשיו</button> <span class="tag">ללא התחייבות</span></div>
+      </div>
+      <div class="card">
+        <h3>פרו לתותחים 🔥</h3>
+        <p class="muted">פתיחת 5 מבחנים אישיים, מעקב התקדמות מפורט, ושיחזור סימולציות קודמות.</p>
+        <ul class="list">
+          <li class="ok">✔ 5 מבחנים שמורים לכל משתמש</li>
+          <li class="ok">✔ פילוח לפי קטגוריות וחולשות</li>
+          <li class="ok">✔ תמיכה אישית בהודעות</li>
+        </ul>
+        <div style="margin-top:.8rem;"><button class="btn">שדרגו לפרו</button> <span class="tag">שבוע ניסיון</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="grid" style="grid-template-columns: 1fr 1fr; gap:1rem;">
+        <div>
+          <div class="logo" style="margin-bottom:.4rem">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0A9 9 0 0 0 3 12Zm3.2.5 3.3 3.3 8-8" stroke="#7EF1D7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>תיאוריה<b>בקליק</b></span>
+          </div>
+          <p class="muted">למידה חכמה, עיצוב לנוער, ותכל׳ס – לעבור בפעם הראשונה.</p>
+          <p class="disclaimer">© תיאוריה בקליק. כל הזכויות שמורות. אין לראות במידע באתר זה תחליף למידע הרשמי של משרד התחבורה/הגופים המפעילים.</p>
+        </div>
+        <div>
+          <h4>קישורים מהירים</h4>
+          <ul class="list">
+            <li><a href="#features">יתרונות</a></li>
+            <li><a href="#how">איך זה עובד</a></li>
+            <li><a href="#exam-info">על המבחן</a></li>
+            <li><a href="#faq">שאלות נפוצות</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // דמו טיימר בחזית (מציג ספירה לאחור מ-40:00 כשמקליקים)
+    const timerEl = document.getElementById('timer');
+    const ctaBtn = document.getElementById('cta');
+    let ticking = false, left = 40*60;
+    function format(s){ const m = Math.floor(s/60).toString().padStart(2,'0'); const ss=(s%60).toString().padStart(2,'0'); return `${m}:${ss}` }
+    ctaBtn?.addEventListener('click', ()=>{
+      if (ticking) return; ticking = true; left = 40*60; timerEl.textContent = format(left);
+      const id = setInterval(()=>{ left--; timerEl.textContent = format(left); if(left<=0){ clearInterval(id); timerEl.textContent = '00:00'; alert('הזמן נגמר! בסימולציה אמיתית המבחן היה ננעל כעת.'); } }, 1000);
+      document.getElementById('features').scrollIntoView({behavior:'smooth'});
+    });
+  </script>
+</body>
+</html>
