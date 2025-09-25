@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>תיאוריה בקליק – המבחן שלך, הקליק שלך</title>
-  <meta name="description" content="תיאוריה בקליק: תרגול חכם למבחן התאוריה – סימולציות מלאות, בנק שאלות רשמי, טיימר כמו במבחן, סטטיסטיקות והסברים. מושלם לנוער בדרך לרישיון!" />
+  <meta name="description" content="תיאוריה בקליק: תרגול חכם למבחן התאוריה – אפליקציה מלאה, בנק שאלות רשמי, טיימר כמו במבחן, סטטיסטיקות והסברים. מושלם לנוער בדרך לרישיון!" />
   <meta name="theme-color" content="#5A7BFF" />
   <meta property="og:title" content="תיאוריה בקליק – המבחן שלך, הקליק שלך" />
   <meta property="og:description" content="אפליקציה בעברית לתרגול התאוריה: 30 שאלות, 40 ד׳, עובר/נכשל, עם כל מה שצריך כדי להצליח בפעם הראשונה." />
@@ -74,9 +74,29 @@
     #exam-info .card ul.list li { display:block; white-space:normal; word-break:normal; line-height:1.6; }
     #exam-info .card ul.list { margin:0; padding:0; }
     @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
+
+    /* Floating coupon watermark */
+    .coupon-watermark {
+      position: fixed;
+      top: 88px;
+      left: 20px;
+      background: rgba(90,123,255,0.85);
+      color: #fff;
+      padding: .6rem 1rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      z-index: 9999;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      transform: rotate(-5deg);
+      pointer-events: none;
+    }
+      @media (max-width: 860px) { .coupon-watermark { top: 96px; font-size: .9rem; } }
   </style>
 </head>
 <body>
+  <div class="coupon-watermark">🎉 קופון השקה: FREE2025 – שימוש חינם לזמן מוגבל 🎉</div>
+
   <!-- NAV -->
   <header class="nav">
     <div class="container row">
@@ -99,9 +119,9 @@
     <div class="container">
       <p class="pill">🚗 בדרך לרישיון? אנחנו אתכם</p>
       <h1 class="title">תיאוריה בקליק – הדרך הכי מהירה ובטוחה לעבור את המבחן</h1>
-      <p class="subtitle">סימולציות מלאות כמו במבחן האמיתי, מאגר השאלות הרשמי, טיימר, הסברים, סטטיסטיקות – וכל זה בעברית, מותאם לנוער.</p>
+      <p class="subtitle">אפליקציה מלאה כמו המבחן האמיתי, מאגר השאלות הרשמי, טיימר, הסברים, סטטיסטיקות – וכל זה בעברית, מותאם לנוער.</p>
       <div class="cta">
-        <button class="btn" id="cta" aria-label="פתחו סימולציה">פתחו סימולציה 👈</button>
+        <button class="btn" id="cta" aria-label="פתחו את האפליקציה">פתחו את האפליקציה 👈</button>
         <button class="btn secondary" onclick="document.getElementById('exam-info').scrollIntoView({behavior:'smooth'})">למדו על המבחן</button>
         <span class="demo-timer" title="דוגמת טיימר"><b id="timer">40:00</b><span class="muted">טיימר כמו במבחן</span></span>
       </div>
@@ -117,7 +137,7 @@
         <p class="muted">תרגול מתוך מאגר משרד התחבורה (~1,800 שאלות) כדי שתראו בדיוק את מה שמצפה לכם.</p>
       </article>
       <article class="card">
-        <span class="chip">סימולציה מלאה</span>
+        <span class="chip">אפליקציה מלאה</span>
         <h3>30 שאלות · 40 דקות</h3>
         <p class="muted">טיימר, ספירת טעויות, ונעילה בסיום – כמו בבחינה במרכזים הרשמיים.</p>
       </article>
@@ -141,12 +161,12 @@
         <p class="pill">איך זה עובד</p>
         <h2>3 צעדים ואתם בעניינים</h2>
         <ol class="list">
-          <li>✅ <b>בחרו מצב:</b> תרגול חופשי או סימולציית מבחן מלאה.</li>
+          <li>✅ <b>בחרו מצב:</b> תרגול חופשי או מבחן מלא באפליקציה.</li>
           <li>✅ <b>תתרגלו חכם:</b> קבלו הסברים, שמרו שאלות למעקב, ותראו איפה אתם חזקים/חלשים.</li>
           <li>✅ <b>תעברו בגדול:</b> עשו 30 שאלות על זמן, שפרו תוצאה, וחזרו על נושאים בעייתיים.</li>
         </ol>
         <div class="kpis">
-          <div class="kpi"><b>30</b><div class="muted">שאלות בכל סימולציה</div></div>
+          <div class="kpi"><b>30</b><div class="muted">שאלות בכל מבחן</div></div>
           <div class="kpi"><b>40 ד׳</b><div class="muted">טיימר כמו במבחן</div></div>
           <div class="kpi"><b>26+</b><div class="muted">נדרש כדי לעבור</div></div>
         </div>
@@ -231,7 +251,7 @@
       </details>
       <details>
         <summary>האם כדאי לתרגל עם טיימר?</summary>
-        <div>כן! סימולציות עם טיימר עוזרות לנהל זמן ולבנות ביטחון.</div>
+        <div>כן! אפליקציה עם טיימר עוזרת לנהל זמן ולבנות ביטחון.</div>
       </details>
       <details>
         <summary>באילו שפות אפשר להיבחן?</summary>
@@ -245,9 +265,9 @@
     <div class="container grid two-col">
       <div class="card">
         <h3>התחילו לתרגל בחינם</h3>
-        <p class="muted">כנסו, פתחו סימולציה על זמן, ותראו איפה אתם עומדים. תמיד תוכלו לשדרג לגרסת פרו עם אנליטיקות מתקדמות ושמירת היסטוריה.</p>
+        <p class="muted">כנסו, פתחו מבחן באפליקציה על זמן, ותראו איפה אתם עומדים. תמיד תוכלו לשדרג לגרסת פרו עם אנליטיקות מתקדמות ושמירת היסטוריה.</p>
         <ul class="list">
-          <li class="ok">✔ תרגול חופשי + סימולציות מלאות</li>
+          <li class="ok">✔ תרגול חופשי + מבחנים מלאים</li>
           <li class="ok">✔ סטטיסטיקות בסיסיות</li>
           <li class="ok">✔ תמיכה מלאה בנייד</li>
         </ul>
@@ -255,7 +275,7 @@
       </div>
       <div class="card">
         <h3>פרו לתותחים 🔥</h3>
-        <p class="muted">פתיחת 5 מבחנים אישיים, מעקב התקדמות מפורט, ושיחזור סימולציות קודמות.</p>
+        <p class="muted">פתיחת 5 מבחנים אישיים, מעקב התקדמות מפורט, ושיחזור מבחנים קודמים.</p>
         <ul class="list">
           <li class="ok">✔ 5 מבחנים שמורים לכל משתמש</li>
           <li class="ok">✔ פילוח לפי קטגוריות וחולשות</li>
@@ -298,7 +318,7 @@
     function format(s){ const m = Math.floor(s/60).toString().padStart(2,'0'); const ss=(s%60).toString().padStart(2,'0'); return `${m}:${ss}` }
     ctaBtn?.addEventListener('click', ()=>{
       if (ticking) return; ticking = true; left = 40*60; timerEl.textContent = format(left);
-      const id = setInterval(()=>{ left--; timerEl.textContent = format(left); if(left<=0){ clearInterval(id); timerEl.textContent = '00:00'; alert('הזמן נגמר! בסימולציה אמיתית המבחן היה ננעל כעת.'); } }, 1000);
+      const id = setInterval(()=>{ left--; timerEl.textContent = format(left); if(left<=0){ clearInterval(id); timerEl.textContent = '00:00'; alert('הזמן נגמר! באפליקציה אמיתית המבחן היה ננעל כעת.'); } }, 1000);
       document.getElementById('features').scrollIntoView({behavior:'smooth'});
     });
   </script>
